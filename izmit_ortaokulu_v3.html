@@ -1,0 +1,499 @@
+
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{--navy:#0d2b5e;--navy2:#1a3f7a;--gold:#e8a020;--gold2:#f5c040;--light:#f4f7fb;--text:#1a2540;--muted:#5a6a8a;--white:#fff;--border:rgba(13,43,94,0.12);--radius:10px;--green:#1d7a4a;--red:#b02020}
+html,body{min-height:100%;background:var(--light);color:var(--text);font-family:'Segoe UI',system-ui,sans-serif}
+.hide{display:none!important}
+nav{background:var(--navy);padding:0 1.5rem;display:flex;align-items:center;gap:.75rem}
+.nav-logo{display:flex;align-items:center;gap:10px;padding:12px 0;cursor:pointer}
+.logo-icon{width:38px;height:38px;background:var(--gold);border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:20px;flex-shrink:0}
+.logo-text{color:#fff;font-weight:700;font-size:14px;line-height:1.2}
+.logo-text small{color:var(--gold2);font-size:10px;font-weight:400;display:block}
+.nav-spacer{flex:1}
+.nav-btn{background:none;border:1.5px solid rgba(255,255,255,0.22);color:#fff;padding:6px 14px;border-radius:6px;cursor:pointer;font-size:12px;font-weight:500;transition:all .2s;font-family:inherit}
+.nav-btn:hover{background:rgba(255,255,255,0.1)}
+.nav-btn.primary{background:var(--gold);border-color:var(--gold);color:var(--navy);font-weight:700}
+.nav-btn.primary:hover{background:var(--gold2)}
+.nav-user{display:flex;align-items:center;gap:8px;color:#fff;font-size:12px}
+.avatar{width:30px;height:30px;background:var(--gold);border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:12px;color:var(--navy)}
+.role-badge{font-size:10px;padding:2px 7px;border-radius:20px;font-weight:700}
+.rb-ogretmen{background:#1d7a4a22;color:#27ae60;border:1px solid #27ae6033}
+.rb-baskan{background:#e8a02022;color:#c47a00;border:1px solid var(--gold)}
+.rb-ogrenci{background:#1a3f7a22;color:#5090d0;border:1px solid #4488cc33}
+
+.announce{background:var(--gold);padding:.6rem 1.5rem;font-size:12px;font-weight:600;color:var(--navy)}
+
+/* PAGES — key fix: each page is block, not using display:none via class swap */
+.page{background:var(--light);min-height:400px}
+
+/* HERO */
+.hero{background:var(--navy);padding:3rem 1.5rem;text-align:center}
+.hero h1{color:#fff;font-size:clamp(1.4rem,3.5vw,2.2rem);font-weight:800;margin-bottom:.4rem}
+.hero h1 span{color:var(--gold)}
+.hero p{color:rgba(255,255,255,0.72);font-size:.9rem;max-width:480px;margin:0 auto 1.2rem}
+.hero-btns{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
+.hero-btn{padding:10px 24px;border-radius:8px;font-size:13px;font-weight:700;cursor:pointer;border:2px solid;transition:all .2s;font-family:inherit}
+.hero-btn.gold{background:var(--gold);border-color:var(--gold);color:var(--navy)}
+.hero-btn.gold:hover{background:var(--gold2)}
+.hero-btn.outline{background:transparent;border-color:rgba(255,255,255,0.4);color:#fff}
+.hero-btn.outline:hover{background:rgba(255,255,255,0.1)}
+.stats-row{display:grid;grid-template-columns:repeat(4,1fr);background:var(--navy2)}
+.stat-item{padding:1rem;text-align:center;border-right:1px solid rgba(255,255,255,0.08)}
+.stat-item:last-child{border-right:none}
+.stat-num{font-size:1.6rem;font-weight:800;color:var(--gold)}
+.stat-lbl{font-size:10px;color:rgba(255,255,255,0.55);text-transform:uppercase;letter-spacing:.5px}
+.container{max-width:860px;margin:0 auto;padding:1.5rem}
+.sec-title{font-size:1rem;font-weight:700;color:var(--navy);margin-bottom:1rem;display:flex;align-items:center;gap:8px}
+.sec-title::after{content:'';flex:1;height:2px;background:var(--border);border-radius:2px}
+.card-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:.75rem;margin-bottom:1.5rem}
+.card{background:var(--white);border:1px solid var(--border);border-radius:var(--radius);padding:1rem}
+.card-icon{font-size:1.6rem;margin-bottom:.5rem}
+.card h3{font-size:.9rem;font-weight:700;color:var(--navy);margin-bottom:.25rem}
+.card p{font-size:12px;color:var(--muted);line-height:1.5}
+
+/* NEWS */
+.news-list{display:flex;flex-direction:column;gap:.6rem}
+.news-item{background:var(--white);border:1px solid var(--border);border-radius:8px;padding:.85rem 1rem;display:flex;gap:.75rem;align-items:flex-start}
+.news-cat{font-size:10px;padding:2px 8px;border-radius:20px;font-weight:700;white-space:nowrap;margin-top:2px}
+.cat-spor{background:#e8f5ee;color:#1d7a4a;border:1px solid #c0e8d0}
+.cat-akademik{background:#e8f0fe;color:#1a3f7a;border:1px solid #c5d5f5}
+.cat-duyuru{background:#fff8e8;color:#a07010;border:1px solid #f0d080}
+.cat-etkinlik{background:#fbeaf0;color:#993556;border:1px solid #f4c0d1}
+.news-body .ntitle{font-weight:700;font-size:.85rem;color:var(--navy);margin-bottom:2px}
+.news-body .ndesc{font-size:11px;color:var(--muted);line-height:1.5}
+.news-body .ndate{font-size:10px;color:var(--muted);margin-top:3px}
+
+/* TURNUVALAR */
+.page-header{background:var(--navy);padding:1.2rem 1.5rem;display:flex;align-items:center;gap:1rem}
+.page-header h2{color:#fff;font-size:1rem;font-weight:800}
+.page-header p{color:rgba(255,255,255,0.65);font-size:12px;margin-top:2px}
+.t-list{display:flex;flex-direction:column;gap:.6rem}
+.t-item{background:var(--white);border:1px solid var(--border);border-radius:var(--radius);padding:.85rem 1rem;display:flex;align-items:center;gap:.85rem}
+.t-emoji{width:42px;height:42px;border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:1.3rem;flex-shrink:0}
+.t-info{flex:1;min-width:0}
+.t-name{font-weight:700;font-size:.88rem;color:var(--navy)}
+.t-meta{font-size:11px;color:var(--muted);margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.t-status{padding:3px 10px;border-radius:20px;font-size:10px;font-weight:700;flex-shrink:0}
+.ts-aktif{background:#e8f5ee;color:var(--green);border:1px solid #c0e8d0}
+.ts-bekliyor{background:#fff8e8;color:#a07010;border:1px solid #f0d080}
+.ts-bitti{background:#f0f0f0;color:#888;border:1px solid #ddd}
+
+/* PANEL */
+.panel-tabs{display:flex;background:var(--white);border-bottom:2px solid var(--border);padding:0 1.5rem;overflow-x:auto}
+.ptab{padding:10px 14px;border:none;background:none;font-size:12px;font-weight:600;color:var(--muted);cursor:pointer;border-bottom:2px solid transparent;margin-bottom:-2px;white-space:nowrap;font-family:inherit;transition:all .2s}
+.ptab.active{color:var(--navy);border-bottom-color:var(--navy)}
+.panel-body{padding:1.2rem 1.5rem;max-width:860px;margin:0 auto}
+.data-table{width:100%;border-collapse:collapse;font-size:12px}
+.data-table th{text-align:left;padding:7px 10px;background:var(--light);font-size:10px;text-transform:uppercase;letter-spacing:.5px;color:var(--muted);border-bottom:1.5px solid var(--border)}
+.data-table td{padding:9px 10px;border-bottom:1px solid var(--border);color:var(--text)}
+.data-table tr:hover td{background:var(--light)}
+.create-form{background:var(--white);border:1px solid var(--border);border-radius:var(--radius);padding:1.2rem;max-width:520px}
+.create-form h3{font-size:.9rem;font-weight:700;color:var(--navy);margin-bottom:1rem}
+.fg{margin-bottom:.85rem}
+.fg label{display:block;font-size:11px;font-weight:600;color:var(--muted);margin-bottom:.25rem;text-transform:uppercase;letter-spacing:.4px}
+.fg input,.fg select{width:100%;padding:8px 10px;border:1.5px solid var(--border);border-radius:7px;font-size:13px;color:var(--text);background:var(--light);font-family:inherit}
+.fg input:focus,.fg select:focus{outline:none;border-color:var(--navy2)}
+.frow{display:grid;grid-template-columns:1fr 1fr;gap:.75rem}
+.btn-ok{padding:9px 20px;background:var(--green);color:#fff;border:none;border-radius:7px;font-size:13px;font-weight:700;cursor:pointer;font-family:inherit}
+.btn-ok:hover{background:#166038}
+.btn-del{padding:5px 12px;background:#fee;color:var(--red);border:1px solid #fcc;border-radius:5px;font-size:11px;font-weight:600;cursor:pointer;font-family:inherit}
+.msg-ok{background:#e8f5ee;border:1px solid #c0e8d0;border-radius:6px;padding:7px 12px;font-size:12px;color:var(--green);margin-bottom:.75rem;display:none}
+.msg-ok.show{display:block}
+.msg-err{background:#fee;border:1px solid #fcc;border-radius:6px;padding:7px 12px;font-size:12px;color:var(--red);margin-bottom:.75rem;display:none}
+.msg-err.show{display:block}
+.stat-mini-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:.75rem;margin-bottom:1.5rem}
+.stat-mini{background:var(--light);border-radius:9px;padding:1rem;text-align:center}
+.stat-mini .n{font-size:1.7rem;font-weight:800;color:var(--navy)}
+.stat-mini .l{font-size:10px;color:var(--muted);text-transform:uppercase;letter-spacing:.5px}
+
+/* MODAL */
+.modal-bg{position:absolute;inset:0;background:rgba(0,0,0,0.48);z-index:100;display:flex;align-items:flex-start;justify-content:center;padding-top:80px;min-height:100%}
+.modal{background:var(--white);border-radius:12px;padding:1.5rem;width:100%;max-width:380px;position:relative}
+.modal h2{font-size:1.1rem;font-weight:800;color:var(--navy);margin-bottom:.2rem}
+.modal .sub{font-size:12px;color:var(--muted);margin-bottom:1.2rem}
+.tab-btns{display:flex;margin-bottom:1.2rem;border:1.5px solid var(--border);border-radius:7px;overflow:hidden}
+.tb{flex:1;padding:8px;border:none;background:transparent;font-size:12px;font-weight:600;cursor:pointer;color:var(--muted);font-family:inherit}
+.tb.active{background:var(--navy);color:#fff}
+.btn-full{width:100%;padding:10px;background:var(--navy);color:#fff;border:none;border-radius:7px;font-size:13px;font-weight:700;cursor:pointer;font-family:inherit;margin-bottom:.4rem}
+.btn-full:hover{background:var(--navy2)}
+.btn-ghost{width:100%;padding:10px;background:transparent;color:var(--navy);border:1.5px solid var(--border);border-radius:7px;font-size:13px;font-weight:600;cursor:pointer;font-family:inherit}
+.hint{background:#eef3ff;border:1px solid #c5d5f5;border-radius:7px;padding:8px 12px;font-size:11px;color:var(--navy2);margin-bottom:.85rem;line-height:1.9}
+.hint b{font-weight:700}
+
+/* wrapper to make modal positioning work without fixed */
+#app{position:relative;min-height:600px}
+</style>
+
+<div id="app">
+
+<nav>
+  <div class="nav-logo" onclick="goPage('home')">
+    <div class="logo-icon">🏫</div>
+    <div class="logo-text">İzmit Ortaokulu<small>Bilim · Spor · Başarı</small></div>
+  </div>
+  <div class="nav-spacer"></div>
+  <div id="nav-guest">
+    <button class="nav-btn" onclick="openModal('login')">Giriş Yap</button>
+    <button class="nav-btn primary" onclick="openModal('register')" style="margin-left:6px">Kayıt Ol</button>
+  </div>
+  <div id="nav-user" class="nav-user hide">
+    <div class="avatar" id="nav-av">?</div>
+    <div>
+      <div id="nav-name" style="font-weight:600"></div>
+      <div id="nav-badge"></div>
+    </div>
+    <button class="nav-btn" onclick="logout()" style="margin-left:8px">Çıkış</button>
+  </div>
+</nav>
+
+<div class="announce" id="announce-bar">📢 Yıl sonu turnuvaları başlıyor — futbol, basketbol ve voleybol için kayıtlar açık!</div>
+
+<!-- MODAL CONTAINER -->
+<div class="modal-bg hide" id="modal-bg">
+  <div class="modal">
+    <div class="tab-btns" id="modal-tabs">
+      <button class="tb active" onclick="switchTab('login')">Giriş Yap</button>
+      <button class="tb" onclick="switchTab('register')">Kayıt Ol</button>
+    </div>
+    <div id="login-form">
+      <h2>Hoş geldiniz</h2>
+      <p class="sub">Hesabınıza giriş yapın</p>
+      <div class="hint">🧑‍🏫 <b>Öğretmen:</b> ogretmen1 / ogretmen<br>👑 <b>Başkan:</b> baskan / baskan<br>🎒 <b>Öğrenci:</b> ogrenci1 / 1234</div>
+      <div class="msg-err" id="login-err">Kullanıcı adı veya şifre hatalı.</div>
+      <div class="fg"><label>Kullanıcı Adı</label><input type="text" id="l-user" placeholder="kullanici_adi"></div>
+      <div class="fg"><label>Şifre</label><input type="password" id="l-pass" placeholder="••••••••"></div>
+      <button class="btn-full" onclick="doLogin()">Giriş Yap</button>
+      <button class="btn-ghost" onclick="closeModal()">İptal</button>
+    </div>
+    <div id="register-form" class="hide">
+      <h2>Hesap Oluştur</h2>
+      <p class="sub">Okul kaydınızı tamamlayın</p>
+      <div class="msg-err" id="reg-err"></div>
+      <div class="msg-ok" id="reg-ok">Kaydınız alındı! Yönetici onayı bekleniyor.</div>
+      <div class="fg"><label>Ad Soyad</label><input type="text" id="r-name" placeholder="Adınız Soyadınız"></div>
+      <div class="frow">
+        <div class="fg"><label>Kullanıcı Adı</label><input type="text" id="r-user" placeholder="kullanici"></div>
+        <div class="fg"><label>Şifre</label><input type="password" id="r-pass" placeholder="Min. 4 karakter"></div>
+      </div>
+      <div class="fg"><label>Rol</label><select id="r-role"><option value="ogrenci">Öğrenci</option><option value="ogretmen">Öğretmen</option></select></div>
+      <div class="fg"><label>E-posta</label><input type="email" id="r-email" placeholder="ad@izmitortaokulu.edu.tr"></div>
+      <button class="btn-full" onclick="doRegister()">Kayıt Ol</button>
+      <button class="btn-ghost" onclick="closeModal()">İptal</button>
+    </div>
+  </div>
+</div>
+
+<!-- HOME PAGE -->
+<div class="page" id="page-home">
+  <div class="hero">
+    <h1>İzmit Ortaokulu'na <span>Hoş Geldiniz</span></h1>
+    <p>Geleceğin sporcularını ve bilim insanlarını yetiştiren köklü eğitim kurumunuz</p>
+    <div class="hero-btns">
+      <button class="hero-btn gold" onclick="openModal('register')">📋 Kayıt Ol</button>
+      <button class="hero-btn outline" onclick="goPage('turnuvalar')">🏆 Turnuvalar</button>
+    </div>
+  </div>
+  <div class="stats-row">
+    <div class="stat-item"><div class="stat-num">847</div><div class="stat-lbl">Öğrenci</div></div>
+    <div class="stat-item"><div class="stat-num">62</div><div class="stat-lbl">Öğretmen</div></div>
+    <div class="stat-item"><div class="stat-num" id="stat-t">4</div><div class="stat-lbl">Turnuva</div></div>
+    <div class="stat-item"><div class="stat-num">24</div><div class="stat-lbl">Kupa</div></div>
+  </div>
+  <div class="container">
+    <div class="sec-title">Hizmetlerimiz</div>
+    <div class="card-grid">
+      <div class="card"><div class="card-icon">🏆</div><h3>Spor Turnuvaları</h3><p>Futbol, basketbol, voleybol ve daha fazlası. Yıldız sporcular yetişiyor.</p></div>
+      <div class="card"><div class="card-icon">📚</div><h3>Akademik Program</h3><p>TÜBİTAK projeleri, matematik olimpiyatları ve okuma yarışmaları.</p></div>
+      <div class="card"><div class="card-icon">🎨</div><h3>Sosyal Etkinlikler</h3><p>Resim, müzik, tiyatro ve satranç kulüpleri ile öğrenciler gelişiyor.</p></div>
+      <div class="card"><div class="card-icon">🔬</div><h3>STEM Lab</h3><p>Modern donanımlı fen ve teknoloji laboratuvarlarında pratik eğitim.</p></div>
+    </div>
+    <div class="sec-title">Günün Haberleri</div>
+    <div class="news-list" id="news-list"></div>
+  </div>
+</div>
+
+<!-- TURNUVALAR PAGE -->
+<div class="page hide" id="page-turnuvalar">
+  <div class="page-header">
+    <div style="font-size:1.4rem">🏆</div>
+    <div><h2>Spor Turnuvaları</h2><p>Aktif ve yaklaşan organizasyonlar</p></div>
+    <div style="flex:1"></div>
+    <button class="nav-btn primary" id="new-t-btn" onclick="goPage('panel','turnuva-olustur')" style="display:none;font-size:12px">+ Yeni Turnuva</button>
+  </div>
+  <div class="container">
+    <div class="t-list" id="t-list"></div>
+  </div>
+</div>
+
+<!-- PANEL PAGE -->
+<div class="page hide" id="page-panel">
+  <div class="page-header">
+    <div style="font-size:1.4rem">⚙️</div>
+    <div><h2>Yönetim Paneli</h2><p id="panel-who">Yetkili Girişi</p></div>
+  </div>
+  <div class="panel-tabs">
+    <button class="ptab active" onclick="switchPTab('genel')" id="ptab-genel">📊 Genel</button>
+    <button class="ptab" onclick="switchPTab('turnuva-olustur')" id="ptab-turnuva-olustur">➕ Turnuva Oluştur</button>
+    <button class="ptab" onclick="switchPTab('turnuva-yonet')" id="ptab-turnuva-yonet">🏆 Turnuvaları Yönet</button>
+    <button class="ptab" onclick="switchPTab('kullanicilar')" id="ptab-kullanicilar">👥 Kullanıcılar</button>
+  </div>
+  <div class="panel-body" id="panel-body"></div>
+</div>
+
+<!-- BOTTOM NAV -->
+<div style="background:var(--navy);padding:.85rem 1.5rem;display:flex;gap:1.2rem;justify-content:center;flex-wrap:wrap;margin-top:auto">
+  <button onclick="goPage('home')" style="background:none;border:none;color:rgba(255,255,255,0.65);font-size:12px;cursor:pointer;font-family:inherit">🏠 Ana Sayfa</button>
+  <button onclick="goPage('turnuvalar')" style="background:none;border:none;color:rgba(255,255,255,0.65);font-size:12px;cursor:pointer;font-family:inherit">🏆 Turnuvalar</button>
+  <button id="panel-nav-btn" onclick="goPage('panel')" style="background:none;border:none;color:rgba(255,255,255,0.65);font-size:12px;cursor:pointer;font-family:inherit;display:none">⚙️ Yönetim Paneli</button>
+  <span style="color:rgba(255,255,255,0.28);font-size:11px;align-self:center">© 2026 İzmit Ortaokulu</span>
+</div>
+
+</div>
+
+<script>
+const USERS=[
+  {id:1,username:'ogretmen1',pass:'ogretmen',name:'Ayşe Yılmaz',role:'ogretmen',email:'ayse@izmitortaokulu.edu.tr'},
+  {id:2,username:'ogretmen2',pass:'ogretmen',name:'Mehmet Kaya',role:'ogretmen',email:'mehmet@izmitortaokulu.edu.tr'},
+  {id:3,username:'baskan',pass:'baskan',name:'Müdür Hasan Demir',role:'baskan',email:'mudur@izmitortaokulu.edu.tr'},
+  {id:4,username:'ogrenci1',pass:'1234',name:'Ali Vural',role:'ogrenci',email:'ali@izmitortaokulu.edu.tr'},
+  {id:5,username:'ogrenci2',pass:'1234',name:'Zeynep Arslan',role:'ogrenci',email:'zeynep@izmitortaokulu.edu.tr'},
+];
+
+let tournaments=[
+  {id:1,ad:'Bahar Futbol Şampiyonası',emoji:'⚽',tarih:'25 Mayıs 2026',sure:'3 hafta',katilimci:'32 öğrenci',durum:'aktif',aciklama:'Sınıflar arası futbol turnuvası',olusturan:'Ayşe Yılmaz'},
+  {id:2,ad:'Basketbol Kupası 2026',emoji:'🏀',tarih:'10 Haziran 2026',sure:'2 hafta',katilimci:'24 öğrenci',durum:'bekliyor',aciklama:'Yıl sonu basketbol organizasyonu',olusturan:'Mehmet Kaya'},
+  {id:3,ad:'Voleybol Ligi',emoji:'🏐',tarih:'1 Mart 2026',sure:'4 hafta',katilimci:'48 öğrenci',durum:'bitti',aciklama:'Kız ve erkek voleybol turnuvası',olusturan:'Müdür Hasan Demir'},
+  {id:4,ad:'Masa Tenisi Turnuvası',emoji:'🏓',tarih:'15 Haziran 2026',sure:'1 hafta',katilimci:'16 öğrenci',durum:'bekliyor',aciklama:'Bireysel masa tenisi yarışması',olusturan:'Ayşe Yılmaz'},
+];
+
+let registeredUsers=[...USERS];
+let currentUser=null;
+let nextTId=5, nextUId=10;
+
+/* ---- GÜNLÜK HABER HAVUZU ---- */
+const allNews=[
+  {cat:'spor',catLabel:'Spor',tarih:'25 May 2026',baslik:'Futbol Şampiyonası Başladı',detay:'Bahar Futbol Şampiyonası bugün 32 öğrencinin katılımıyla başladı. Maçlar okul sahasında oynanıyor.'},
+  {cat:'akademik',catLabel:'Akademik',tarih:'24 May 2026',baslik:'Matematik Olimpiyatı Sonuçları',detay:'Okulumuz öğrencileri il matematik olimpiyatında 3 ödül kazandı.'},
+  {cat:'duyuru',catLabel:'Duyuru',tarih:'23 May 2026',baslik:'2026-2027 Kayıt Dönemi Açıldı',detay:'Yeni eğitim yılı öğrenci kayıtları başlamıştır. Belgelerinizle okul sekreterliğine başvurun.'},
+  {cat:'etkinlik',catLabel:'Etkinlik',tarih:'22 May 2026',baslik:'Müzik Dinletisi Büyük Beğeni Topladı',detay:'Öğrencilerimizin hazırladığı yıl sonu müzik dinletisi velilerin yoğun ilgisiyle karşılandı.'},
+  {cat:'spor',catLabel:'Spor',tarih:'21 May 2026',baslik:'Basketbol Antrenmanları Sürüyor',detay:'Haziran ayındaki Basketbol Kupası için antrenmanlar her gün 15:00-17:00 saatleri arasında devam ediyor.'},
+  {cat:'akademik',catLabel:'Akademik',tarih:'20 May 2026',baslik:'TÜBİTAK Projesi Bölge Finalinde',detay:'7-B öğrencilerinin "Yenilenebilir Enerji" projesi bölge finaline kalmayı başardı.'},
+  {cat:'duyuru',catLabel:'Duyuru',tarih:'19 May 2026',baslik:'19 Mayıs Kutlamaları Coşkuyla Geçti',detay:'Atatürk\'ü Anma, Gençlik ve Spor Bayramı okulumuzda tören ve etkinliklerle kutlandı.'},
+  {cat:'etkinlik',catLabel:'Etkinlik',tarih:'18 May 2026',baslik:'Satranç Kulübü Turnuvası',detay:'Satranç kulübümüz okullar arası turnuvada ikinci oldu. Tüm öğrencilerimizi tebrik ederiz.'},
+  {cat:'spor',catLabel:'Spor',tarih:'17 May 2026',baslik:'Voleybol Ligi Tamamlandı',detay:'Voleybol ligi başarıyla tamamlandı. Birinci olan 8-A takımını kutlarız.'},
+  {cat:'akademik',catLabel:'Akademik',tarih:'16 May 2026',baslik:'Okuma Yarışması Sonuçlandı',detay:'Bu yıl 847 öğrencinin katıldığı okuma yarışmasında toplam 3.200 kitap okundu.'},
+  {cat:'duyuru',catLabel:'Duyuru',tarih:'15 May 2026',baslik:'Veli Toplantısı Tarihleri Açıklandı',detay:'Dönem sonu veli toplantıları 5-6 Haziran 2026 tarihlerinde yapılacaktır.'},
+  {cat:'etkinlik',catLabel:'Etkinlik',tarih:'14 May 2026',baslik:'Resim Sergisi Açıldı',detay:'Görsel sanatlar öğretmenimiz Selin Hanım öncülüğünde hazırlanan resim sergisi okul koridorlarında açıldı.'},
+];
+
+function getTodayNews(){
+  const today=new Date();
+  const dayOfYear=Math.floor((today-(new Date(today.getFullYear(),0,0)))/(1000*60*60*24));
+  const startIdx=dayOfYear%allNews.length;
+  const result=[];
+  for(let i=0;i<4;i++) result.push(allNews[(startIdx+i)%allNews.length]);
+  return result;
+}
+
+function renderNews(){
+  const news=getTodayNews();
+  const catClass={spor:'cat-spor',akademik:'cat-akademik',duyuru:'cat-duyuru',etkinlik:'cat-etkinlik'};
+  document.getElementById('news-list').innerHTML=news.map(n=>`
+    <div class="news-item">
+      <span class="news-cat ${catClass[n.cat]}">${n.catLabel}</span>
+      <div class="news-body">
+        <div class="ntitle">${n.baslik}</div>
+        <div class="ndesc">${n.detay}</div>
+        <div class="ndate">${n.tarih}</div>
+      </div>
+    </div>`).join('');
+}
+
+function renderTurnuvalar(){
+  const btn=document.getElementById('new-t-btn');
+  const isAuth=currentUser&&(currentUser.role==='ogretmen'||currentUser.role==='baskan');
+  if(btn) btn.style.display=isAuth?'block':'none';
+  const bgMap={aktif:'#e8f5ee',bekliyor:'#fff8e8',bitti:'#f0f0f0'};
+  document.getElementById('t-list').innerHTML=tournaments.map(t=>`
+    <div class="t-item">
+      <div class="t-emoji" style="background:${bgMap[t.durum]}">${t.emoji}</div>
+      <div class="t-info">
+        <div class="t-name">${t.ad}</div>
+        <div class="t-meta">📅 ${t.tarih} &nbsp;•&nbsp; ⏱ ${t.sure} &nbsp;•&nbsp; 👥 ${t.katilimci} &nbsp;•&nbsp; 🧑‍🏫 ${t.olusturan}</div>
+        <div class="t-meta">${t.aciklama}</div>
+      </div>
+      <div class="t-status ts-${t.durum}">${t.durum==='aktif'?'Aktif':t.durum==='bekliyor'?'Yaklaşıyor':'Tamamlandı'}</div>
+    </div>`).join('');
+  const sc=document.getElementById('stat-t');
+  if(sc) sc.textContent=tournaments.length;
+}
+
+function renderPanel(tab){
+  const pw=document.getElementById('panel-who');
+  if(currentUser) pw.textContent=currentUser.name+' ('+(currentUser.role==='baskan'?'Başkan':'Öğretmen')+')';
+  document.querySelectorAll('.ptab').forEach(x=>x.classList.remove('active'));
+  const at=document.getElementById('ptab-'+tab);
+  if(at) at.classList.add('active');
+  const pb=document.getElementById('panel-body');
+
+  if(tab==='genel'){
+    const aktif=tournaments.filter(t=>t.durum==='aktif').length;
+    const bek=tournaments.filter(t=>t.durum==='bekliyor').length;
+    pb.innerHTML=`
+      <div class="stat-mini-grid">
+        <div class="stat-mini"><div class="n">${tournaments.length}</div><div class="l">Toplam Turnuva</div></div>
+        <div class="stat-mini"><div class="n" style="color:var(--green)">${aktif}</div><div class="l">Aktif</div></div>
+        <div class="stat-mini"><div class="n" style="color:#a07010">${bek}</div><div class="l">Yaklaşıyor</div></div>
+        <div class="stat-mini"><div class="n">${registeredUsers.filter(u=>u.role==='ogrenci').length}</div><div class="l">Öğrenci</div></div>
+      </div>
+      <div class="sec-title" style="margin-bottom:.75rem">Güncel Turnuvalar</div>
+      ${tournaments.map(t=>`<div style="display:flex;align-items:center;gap:10px;padding:8px 0;border-bottom:1px solid var(--border)"><span>${t.emoji}</span><div style="flex:1"><div style="font-weight:700;font-size:13px;color:var(--navy)">${t.ad}</div><div style="font-size:11px;color:var(--muted)">${t.tarih} • ${t.olusturan}</div></div><span class="t-status ts-${t.durum}" style="font-size:10px">${t.durum==='aktif'?'Aktif':t.durum==='bekliyor'?'Yaklaşıyor':'Tamamlandı'}</span></div>`).join('')}`;
+  }
+  else if(tab==='turnuva-olustur'){
+    pb.innerHTML=`
+      <div class="create-form">
+        <h3>Yeni Turnuva Oluştur</h3>
+        <div class="msg-ok" id="c-ok">Turnuva başarıyla oluşturuldu!</div>
+        <div class="fg"><label>Turnuva Adı</label><input id="t-ad" type="text" placeholder="ör: Yaz Futbol Kupası 2026"></div>
+        <div class="frow">
+          <div class="fg"><label>Spor Dalı</label><select id="t-spor"><option value="Futbol">⚽ Futbol</option><option value="Basketbol">🏀 Basketbol</option><option value="Voleybol">🏐 Voleybol</option><option value="Masa Tenisi">🏓 Masa Tenisi</option><option value="Atletizm">🏃 Atletizm</option><option value="Yüzme">🏊 Yüzme</option><option value="Badminton">🏸 Badminton</option></select></div>
+          <div class="fg"><label>Durum</label><select id="t-durum"><option value="bekliyor">Yaklaşıyor</option><option value="aktif">Aktif</option></select></div>
+        </div>
+        <div class="frow">
+          <div class="fg"><label>Başlangıç Tarihi</label><input id="t-tarih" type="date"></div>
+          <div class="fg"><label>Süre</label><input id="t-sure" type="text" placeholder="ör: 2 hafta"></div>
+        </div>
+        <div class="fg"><label>Katılımcı</label><input id="t-katilimci" type="text" placeholder="ör: 32 öğrenci"></div>
+        <div class="fg"><label>Açıklama</label><input id="t-aciklama" type="text" placeholder="Kısa açıklama"></div>
+        <button class="btn-ok" onclick="createTurnuva()">✅ Oluştur</button>
+      </div>`;
+  }
+  else if(tab==='turnuva-yonet'){
+    pb.innerHTML=`
+      <div style="overflow-x:auto">
+      <table class="data-table">
+        <thead><tr><th>Turnuva</th><th>Tarih</th><th>Durum</th><th>Oluşturan</th><th>İşlem</th></tr></thead>
+        <tbody>${tournaments.map(t=>`<tr>
+          <td>${t.emoji} ${t.ad}</td><td style="white-space:nowrap">${t.tarih}</td>
+          <td><span class="t-status ts-${t.durum}" style="font-size:10px">${t.durum==='aktif'?'Aktif':t.durum==='bekliyor'?'Yaklaşıyor':'Tamamlandı'}</span></td>
+          <td>${t.olusturan}</td>
+          <td style="white-space:nowrap;display:flex;gap:5px">
+            <select onchange="chDurum(${t.id},this.value)" style="font-size:11px;padding:3px 7px;border:1px solid var(--border);border-radius:5px;cursor:pointer;background:var(--light);color:var(--text)">
+              <option value="bekliyor" ${t.durum==='bekliyor'?'selected':''}>Yaklaşıyor</option>
+              <option value="aktif" ${t.durum==='aktif'?'selected':''}>Aktif</option>
+              <option value="bitti" ${t.durum==='bitti'?'selected':''}>Tamamlandı</option>
+            </select>
+            <button class="btn-del" onclick="delT(${t.id})">Sil</button>
+          </td></tr>`).join('')}</tbody>
+      </table></div>`;
+  }
+  else if(tab==='kullanicilar'){
+    const showAll=currentUser&&currentUser.role==='baskan';
+    const list=showAll?registeredUsers:registeredUsers.filter(u=>u.role!=='baskan');
+    pb.innerHTML=`
+      ${!showAll?'<div style="background:#fff8e8;border:1px solid #f0d080;border-radius:7px;padding:8px 12px;font-size:12px;color:#a07010;margin-bottom:.75rem">ℹ️ Yalnızca başkan tüm yetkilileri görebilir.</div>':''}
+      <div style="overflow-x:auto"><table class="data-table">
+        <thead><tr><th>Ad Soyad</th><th>Kullanıcı Adı</th><th>Rol</th><th>E-posta</th></tr></thead>
+        <tbody>${list.map(u=>`<tr>
+          <td style="font-weight:700">${u.name}</td>
+          <td style="font-family:monospace;font-size:11px">${u.username}</td>
+          <td><span class="role-badge ${u.role==='ogretmen'?'rb-ogretmen':u.role==='baskan'?'rb-baskan':'rb-ogrenci'}">${u.role==='ogretmen'?'Öğretmen':u.role==='baskan'?'Başkan':'Öğrenci'}</span></td>
+          <td style="font-size:11px;color:var(--muted)">${u.email}</td></tr>`).join('')}</tbody>
+      </table></div>`;
+  }
+}
+
+function goPage(p, panelTab){
+  document.querySelectorAll('.page').forEach(x=>{x.classList.add('hide');x.classList.remove('page-active')});
+  const el=document.getElementById('page-'+p);
+  if(!el) return;
+  el.classList.remove('hide');
+  if(p==='turnuvalar') renderTurnuvalar();
+  if(p==='panel') renderPanel(panelTab||'genel');
+}
+
+function switchPTab(tab){renderPanel(tab);}
+
+function chDurum(id,d){const t=tournaments.find(x=>x.id===id);if(t){t.durum=d;renderPanel('turnuva-yonet');}}
+function delT(id){tournaments=tournaments.filter(x=>x.id!==id);renderPanel('turnuva-yonet');}
+
+function createTurnuva(){
+  const ad=document.getElementById('t-ad').value.trim();
+  const spor=document.getElementById('t-spor').value;
+  const durum=document.getElementById('t-durum').value;
+  const tarih=document.getElementById('t-tarih').value;
+  const sure=document.getElementById('t-sure').value.trim();
+  const katilimci=document.getElementById('t-katilimci').value.trim();
+  const aciklama=document.getElementById('t-aciklama').value.trim();
+  if(!ad||!tarih||!sure){alert('Lütfen zorunlu alanları doldurun.');return;}
+  const emojiMap={Futbol:'⚽',Basketbol:'🏀',Voleybol:'🏐','Masa Tenisi':'🏓',Atletizm:'🏃',Yüzme:'🏊',Badminton:'🏸'};
+  const d=new Date(tarih);
+  const tStr=d.toLocaleDateString('tr-TR',{day:'numeric',month:'long',year:'numeric'});
+  tournaments.push({id:nextTId++,ad,emoji:emojiMap[spor]||'🏅',tarih:tStr,sure,katilimci:katilimci||'Belirsiz',durum,aciklama:aciklama||'-',olusturan:currentUser.name});
+  const ok=document.getElementById('c-ok');
+  if(ok){ok.classList.add('show');setTimeout(()=>ok.classList.remove('show'),3000);}
+  ['t-ad','t-tarih','t-sure','t-katilimci','t-aciklama'].forEach(id=>{const el=document.getElementById(id);if(el)el.value='';});
+}
+
+function openModal(type){
+  document.getElementById('modal-bg').classList.remove('hide');
+  switchTab(type==='register'?'register':'login');
+}
+function closeModal(){document.getElementById('modal-bg').classList.add('hide');}
+function switchTab(tab){
+  document.getElementById('login-form').classList.toggle('hide',tab!=='login');
+  document.getElementById('register-form').classList.toggle('hide',tab!=='register');
+  document.querySelectorAll('#modal-tabs .tb').forEach((b,i)=>b.classList.toggle('active',(tab==='login'&&i===0)||(tab==='register'&&i===1)));
+  ['login-err','reg-err','reg-ok'].forEach(id=>{const el=document.getElementById(id);if(el)el.classList.remove('show');});
+}
+
+function doLogin(){
+  const u=document.getElementById('l-user').value.trim();
+  const p=document.getElementById('l-pass').value;
+  const found=registeredUsers.find(x=>x.username===u&&x.pass===p);
+  const err=document.getElementById('login-err');
+  if(!found){err.classList.add('show');return;}
+  err.classList.remove('show');
+  currentUser=found;closeModal();updateNav();
+  if(found.role==='ogretmen'||found.role==='baskan') goPage('panel');
+}
+
+function doRegister(){
+  const name=document.getElementById('r-name').value.trim();
+  const user=document.getElementById('r-user').value.trim();
+  const pass=document.getElementById('r-pass').value;
+  const role=document.getElementById('r-role').value;
+  const email=document.getElementById('r-email').value.trim();
+  const err=document.getElementById('reg-err');
+  err.classList.remove('show');
+  if(!name||!user||!pass||!email){err.textContent='Tüm alanları doldurun.';err.classList.add('show');return;}
+  if(pass.length<4){err.textContent='Şifre en az 4 karakter olmalı.';err.classList.add('show');return;}
+  if(registeredUsers.find(x=>x.username===user)){err.textContent='Bu kullanıcı adı zaten alınmış.';err.classList.add('show');return;}
+  registeredUsers.push({id:nextUId++,username:user,pass,name,role,email});
+  document.getElementById('reg-ok').classList.add('show');
+  setTimeout(()=>closeModal(),2200);
+}
+
+function logout(){currentUser=null;updateNav();goPage('home');}
+
+function updateNav(){
+  const guest=document.getElementById('nav-guest');
+  const uDiv=document.getElementById('nav-user');
+  const pBtn=document.getElementById('panel-nav-btn');
+  if(currentUser){
+    guest.classList.add('hide');uDiv.classList.remove('hide');
+    document.getElementById('nav-av').textContent=currentUser.name.split(' ').map(x=>x[0]).join('').slice(0,2).toUpperCase();
+    document.getElementById('nav-name').textContent=currentUser.name;
+    const rm={ogretmen:'Öğretmen',baskan:'Başkan',ogrenci:'Öğrenci'};
+    const rc={ogretmen:'rb-ogretmen',baskan:'rb-baskan',ogrenci:'rb-ogrenci'};
+    document.getElementById('nav-badge').innerHTML=`<span class="role-badge ${rc[currentUser.role]}">${rm[currentUser.role]}</span>`;
+    pBtn.style.display=(currentUser.role==='ogretmen'||currentUser.role==='baskan')?'inline':'none';
+  }else{
+    guest.classList.remove('hide');uDiv.classList.add('hide');pBtn.style.display='none';
+  }
+}
+
+document.getElementById('modal-bg').addEventListener('click',function(e){if(e.target===this)closeModal();});
+renderNews();
+renderTurnuvalar();
+</script>
